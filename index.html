@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container day">
+
+<label class="switch">
+  <input type="checkbox">
+  <span class="slider"></span>
+</label>
+<div class="search-box">
+<input
+id="idNumber"
+  class="input"
+  type="text"
+  placeholder="رقم الهاتف"
+  maxlength="10"
+  inputmode="numeric"
+/>
+<button id="confirmBtn" disabled>تأكيد</button>
+</div>
+</div>
+<script>
+
+  // نمسك السويتش
+  const toggle = document.querySelector('input[type="checkbox"]');
+
+  // نمسك حقل رقم الهوية
+  const idInput = document.getElementById('idNumber');
+
+ const container = document.querySelector('.container');
+const confirmBtn = document.getElementById('confirmBtn');
+// أول ما تفتح الصفحة
+if (!toggle.checked) {
+  container.classList.remove('day');
+  container.classList.add('night');
+}
+
+// لما تغيّر السويتش
+toggle.addEventListener('change', function () {
+  if (this.checked) {
+    container.classList.remove('night');
+    container.classList.add('day');
+  } else {
+    container.classList.remove('day');
+    container.classList.add('night');
+  }
+});
+
+  // أرقام فقط + 10 أرقام
+  idInput.addEventListener('input', function () {
+    // يمنع الحروف نهائيًا
+    this.value = this.value.replace(/\D/g, '');
+
+    // أقل من 10 = أحمر
+    if (this.value.length < 10) {
+      this.classList.add('error');
+    } else {
+      this.classList.remove('error');
+    }
+    if (this.value.length === 10) {
+  confirmBtn.disabled = false;
+} else {
+  confirmBtn.disabled = true;
+}
+  });
+  confirmBtn.addEventListener('click', function () {
+  window.location.href = 'success.html';
+});
+</script>
+</body>
+
+
+</html>
